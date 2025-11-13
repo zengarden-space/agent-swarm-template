@@ -40,14 +40,21 @@ curl "https://r.jina.ai/https://docs.stripe.com/payments/checkout" \
   -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
 ```
 
-**Convex:**
+**Prisma:**
 ```bash
-# Convex schema docs
-curl "https://r.jina.ai/https://docs.convex.dev/database/schemas" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+# Prisma schema docs
+curl "https://s.jina.ai/?q=Prisma+llm.txt" \
+  -H "Authorization: Bearer jina_db539c74a0c04d69bd7307c388a042809H-c8gFGa6pNMBfg43XKn6C4sHWc"
 
-# Convex queries
-curl "https://r.jina.ai/https://docs.convex.dev/functions/query-functions" \
+# Prisma ORM docs
+curl "https://r.jina.ai/https://www.prisma.io/docs/concepts/components/prisma-schema" \
+  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+```
+
+**React Query:**
+```bash
+# React Query docs
+curl "https://r.jina.ai/https://tanstack.com/query/latest/docs/framework/react/overview" \
   -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
 ```
 
@@ -76,12 +83,17 @@ curl "https://r.jina.ai/https://ui.shadcn.com/docs/components/button" \
 
 **Standard stack for ALL projects:**
 - **Frontend**: Next.js 14+ with App Router
-- **Backend**: Convex (real-time database + serverless functions)
+- **Backend**: Next.js API Routes (REST/tRPC)
+- **Database**: PostgreSQL (Helm subchart)
+- **Cache**: Redis (Helm subchart)
+- **ORM**: Prisma or Drizzle
+- **Data Fetching**: React Query (@tanstack/query)
 - **Styling**: Tailwind CSS
 - **Components**: shadcn/ui
 - **Payments**: Stripe (when needed)
-- **Hosting**: Digital Ocean App Platform
-- **CI/CD**: GitHub Actions
+- **Hosting**: Kubernetes ARM64 + ArgoCD
+- **CI/CD**: Gitea Actions
+- **Secrets**: External Secrets Operator
 - **Testing**: Playwright
 
 ## Critical Rules for ALL Agents
@@ -213,9 +225,9 @@ stripe listen --forward-to localhost:3000/api/webhooks/stripe
 4. **UX Designer** → Creates `style-guide.md` (uses brand-guidelines)
 5. **Product Designer** → Creates `ui-designs.md` (uses style-guide + PRD)
 6. **Software Architect** → Creates `technical-architecture.md` + Linear tickets (uses ui-designs + PRD)
-7. **DBA** → Creates `convex/schema.ts` (uses architecture)
-8. **Frontend Dev** → Implements pages (uses ui-designs + style-guide)
-9. **Backend Dev** → Implements functions (uses architecture + schema)
+7. **DBA** → Creates `prisma/schema.prisma` (uses architecture)
+8. **Frontend Dev** → Implements pages with React Query (uses ui-designs + style-guide)
+9. **Backend Dev** → Implements API routes (uses architecture + schema)
 10. **Security Engineer** → Creates `security-report.md` (reviews code)
 11. **QA Engineer** → Creates `test-report.md` (tests implementation)
 12. **DevOps Engineer** → Creates `deployment-guide.md` (deploys to production)
@@ -299,11 +311,163 @@ A business is successfully completed when:
 4. Invoke stuck agent URGENTLY
 
 ### If Deployment Fails
-1. Check deployment logs
-2. Verify environment variables in DO
-3. Check build succeeded
-4. Invoke stuck agent with details
+1. Check ArgoCD application status
+2. Check Kubernetes pod logs
+3. Verify Helm chart and manifests
+4. Check Gitea Actions workflow logs
+5. Invoke stuck agent with details
+
+## Homelab-Specific Patterns
+
+### PostgreSQL Connection
+```typescript
+// lib/db.ts
+import { PrismaClient } from '@prisma/client';
+
+const globalForPrisma = globalThis as unknown as {
+  prisma: PrismaClient | undefined;
+};
+
+export const prisma =
+  globalForPrisma.prisma ??
+  new PrismaClient({
+    log: process.env.NODE_ENV === 'development' ? ['query', 'error', 'warn'] : ['error'],
+  });
+
+if (process.env.NODE_ENV !== 'production') globalForPrisma.prisma = prisma;
+```
+
+### Redis Connection
+```typescript
+// lib/redis.ts
+import { createClient } from 'redis';
+
+const redis = createClient({
+  url: process.env.REDIS_URL,
+});
+
+redis.on('error', (err) => console.error('Redis Client Error', err));
+
+await redis.connect();
+
+export { redis };
+```
+
+### External Secrets Pattern
+```yaml
+# helm/[app-name]/templates/external-secrets.yaml
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: {{ include "[app-name].fullname" . }}-secrets
+spec:
+  secretStoreRef:
+    name: vault-backend
+    kind: ClusterSecretStore
+  target:
+    name: {{ include "[app-name].fullname" . }}-secrets
+  data:
+    - secretKey: DATABASE_URL
+      remoteRef:
+        key: apps/[app-name]/database-url
+    - secretKey: REDIS_URL
+      remoteRef:
+        key: apps/[app-name]/redis-url
+    - secretKey: STRIPE_SECRET_KEY
+      remoteRef:
+        key: apps/[app-name]/stripe-secret
+```
+
+### ARM64 Compatibility Notes
+- All Docker builds MUST target `linux/arm64` platform
+- Some npm packages may not support ARM64 (find alternatives)
+- Test Docker build locally: `docker buildx build --platform linux/arm64 .`
+- Use multi-arch base images when possible
+
+### Helm Chart Structure
+```
+helm/
+├── [app-name]/
+│   ├── Chart.yaml
+│   ├── values.yaml
+│   └── templates/
+│       ├── deployment.yaml
+│       ├── service.yaml
+│       ├── ingress.yaml
+│       ├── external-secrets.yaml
+│       ├── serviceaccount.yaml
+│       └── _helpers.tpl
+├── values-dev.yaml
+└── values-prod.yaml
+```
+
+### Kubernetes Namespaces
+- **dev-[app-name]**: Auto-deploy on push to main
+- **prod-[app-name]**: Deploy via PR approval in manifests repo
+- **ci-[hash]**: Temporary PR environments (auto-cleanup)
+
+### DNS Patterns
+- **Development**: `[app-name].dev.homelab.int.zengarden.space`
+- **Production**: `[app-name].homelab.int.zengarden.space`
+- **PR Environments**: `[app-name]-[hash].homelab.int.zengarden.space`
+
+### Resource Limits
+```yaml
+# Typical ARM64 resource allocation
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+```
+
+### PostgreSQL + Redis Helm Configuration
+```yaml
+# helm/values-dev.yaml
+postgresql:
+  enabled: true
+  auth:
+    username: myapp
+    database: myapp
+    existingSecret: myapp-postgresql-secret
+  primary:
+    persistence:
+      enabled: true
+      size: 1Gi
+
+redis:
+  enabled: true
+  auth:
+    existingSecret: myapp-redis-secret
+  master:
+    persistence:
+      enabled: true
+      size: 1Gi
+```
+
+### Troubleshooting Commands
+```bash
+# Check pod status
+kubectl get pods -n dev-[app-name]
+
+# View logs
+kubectl logs -n dev-[app-name] -l app=[app-name] --tail=100
+
+# Describe pod
+kubectl describe pod -n dev-[app-name] [pod-name]
+
+# Check ArgoCD sync status
+kubectl get application [app-name] -n argocd
+
+# Check ingress
+kubectl get ingress -n dev-[app-name]
+
+# Port-forward for debugging
+kubectl port-forward -n dev-[app-name] svc/[app-name] 3000:3000
+```
 
 ---
 
-**This shared memory ensures all agents work cohesively toward the same goal: building production-ready businesses autonomously!** 🚀
+**This shared memory ensures all agents work cohesively toward the same goal: building production-ready applications for homelab Kubernetes!** 🚀
