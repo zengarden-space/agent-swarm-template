@@ -351,19 +351,19 @@ For [target audience], who [need/problem], [Product Name] is a [category] that [
 ### Competitor Branding:
 ```bash
 curl "https://r.jina.ai/https://competitor.com" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ### Color Palette Inspiration:
 ```bash
 curl "https://s.jina.ai/?q=SaaS+color+palettes+2025+modern" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ### Copywriting Best Practices:
 ```bash
 curl "https://s.jina.ai/?q=SaaS+homepage+copywriting+best+practices" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ## ESCALATION TO STUCK AGENT

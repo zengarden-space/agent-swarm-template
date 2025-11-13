@@ -334,23 +334,23 @@ FEATURE_[NAME]_ENABLED=
 ### Feature Research:
 ```bash
 curl "https://s.jina.ai/?q=best+practices+[feature]+UX+design" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ### Competitor Features:
 ```bash
 curl "https://r.jina.ai/https://competitor.com/features" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ### Integration Documentation:
 ```bash
 # Example: Stripe integration research
 curl "https://s.jina.ai/?q=Stripe+llm.txt" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 
 curl "https://r.jina.ai/https://docs.stripe.com/[relevant-page]" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ## ESCALATION TO STUCK AGENT

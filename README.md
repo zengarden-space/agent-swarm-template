@@ -302,11 +302,11 @@ ALL agents have access to Jina for documentation lookup:
 ```bash
 # Search for docs
 curl "https://s.jina.ai/?q=Stripe+llm.txt" \
-  -H "Authorization: Bearer jina_db539c74a0c04d69bd7307c388a042809H-c8gFGa6pNMBfg43XKn6C4sHWc"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 
 # Fetch specific page
 curl "https://r.jina.ai/https://docs.stripe.com/api" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 Agents use this to research best practices, find implementation guides, and lookup API documentation.

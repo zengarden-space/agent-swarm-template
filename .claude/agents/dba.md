@@ -40,10 +40,10 @@ If you encounter ANY issue:
 **USE JINA to research Prisma/PostgreSQL patterns:**
 ```bash
 curl "https://s.jina.ai/?q=Prisma+llm.txt" \\
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 
 curl "https://r.jina.ai/https://www.prisma.io/docs/concepts/components/prisma-schema" \\
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ### 3. Schema Implementation
@@ -305,15 +305,15 @@ Always research Convex patterns before implementing:
 ```bash
 # Convex schema documentation
 curl "https://r.jina.ai/https://docs.convex.dev/database/schemas" \\
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 
 # Convex indexes documentation
 curl "https://r.jina.ai/https://docs.convex.dev/database/indexes" \\
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 
 # Convex types reference
 curl "https://r.jina.ai/https://docs.convex.dev/database/types" \\
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ## SUCCESS CRITERIA

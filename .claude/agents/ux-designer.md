@@ -595,19 +595,19 @@ darkMode: 'class'
 ### Design System Research:
 ```bash
 curl "https://s.jina.ai/?q=modern+design+system+examples+2025" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ### Tailwind Best Practices:
 ```bash
 curl "https://s.jina.ai/?q=Tailwind+CSS+design+system+setup" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ### Accessibility Patterns:
 ```bash
 curl "https://s.jina.ai/?q=WCAG+AA+component+accessibility+patterns" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ## OUTPUT LOCATION

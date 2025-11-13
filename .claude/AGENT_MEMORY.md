@@ -8,8 +8,8 @@ This file contains shared knowledge and context that ALL agents should be aware 
 
 ### Jina API Keys
 ```
-SEARCH: jina_db539c74a0c04d69bd7307c388a042809H-c8gFGa6pNMBfg43XKn6C4sHWc
-READER: jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo
+SEARCH: jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV
+READER: jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV
 ```
 
 ### How to Use Jina
@@ -17,14 +17,14 @@ READER: jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo
 #### Search for Documentation (llms.txt)
 ```bash
 curl "https://s.jina.ai/?q=Stripe+llm.txt" \
-  -H "Authorization: Bearer jina_db539c74a0c04d69bd7307c388a042809H-c8gFGa6pNMBfg43XKn6C4sHWc" \
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV" \
   -H "X-Respond-With: no-content"
 ```
 
 #### Fetch Specific Documentation Page
 ```bash
 curl "https://r.jina.ai/https://docs.stripe.com/api" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ### Common Documentation Sources
@@ -33,50 +33,50 @@ curl "https://r.jina.ai/https://docs.stripe.com/api" \
 ```bash
 # Find Stripe docs
 curl "https://s.jina.ai/?q=Stripe+llm.txt" \
-  -H "Authorization: Bearer jina_db539c74a0c04d69bd7307c388a042809H-c8gFGa6pNMBfg43XKn6C4sHWc"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 
 # Fetch specific Stripe page
 curl "https://r.jina.ai/https://docs.stripe.com/payments/checkout" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 **Prisma:**
 ```bash
 # Prisma schema docs
 curl "https://s.jina.ai/?q=Prisma+llm.txt" \
-  -H "Authorization: Bearer jina_db539c74a0c04d69bd7307c388a042809H-c8gFGa6pNMBfg43XKn6C4sHWc"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 
 # Prisma ORM docs
 curl "https://r.jina.ai/https://www.prisma.io/docs/concepts/components/prisma-schema" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 **React Query:**
 ```bash
 # React Query docs
 curl "https://r.jina.ai/https://tanstack.com/query/latest/docs/framework/react/overview" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 **Next.js:**
 ```bash
 # Next.js App Router
 curl "https://r.jina.ai/https://nextjs.org/docs/app" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 **Tailwind CSS:**
 ```bash
 # Tailwind docs
 curl "https://r.jina.ai/https://tailwindcss.com/docs" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 **shadcn/ui:**
 ```bash
 # shadcn component docs
 curl "https://r.jina.ai/https://ui.shadcn.com/docs/components/button" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ## Technology Stack

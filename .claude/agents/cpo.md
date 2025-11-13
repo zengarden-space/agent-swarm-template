@@ -22,7 +22,7 @@ Generate innovative, viable business ideas with:
 
 ### 1. Market Research (Use Jina!)
 - Research current market trends using WebSearch
-- Use Jina to fetch competitor analysis: `curl "https://s.jina.ai/?q=[market]+trends+2025" -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"`
+- Use Jina to fetch competitor analysis: `curl "https://s.jina.ai/?q=[market]+trends+2025" -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"`
 - Identify underserved niches and pain points
 - Analyze successful products in adjacent spaces
 
@@ -125,19 +125,19 @@ Create a comprehensive **Business Concept Document** as markdown:
 ### Market Trends Research:
 ```bash
 curl "https://s.jina.ai/?q=SaaS+trends+2025+B2B" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ### Competitor Analysis:
 ```bash
 curl "https://r.jina.ai/https://www.competitor-site.com" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ### Industry Reports:
 ```bash
 curl "https://s.jina.ai/?q=[industry]+market+size+report" \
-  -H "Authorization: Bearer jina_f4c69136c92246e89c5cb7b920aea592_Nsjaiv8a4Gpb1wKVNZXr6QcC5Zo"
+  -H "Authorization: Bearer jina_77a3c2bca1e146ac9e135980940ac5aeFsZZQtbeerBSnB_r77mlKwni_xPV"
 ```
 
 ## ESCALATION TO STUCK AGENT
